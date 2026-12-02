@@ -1,4 +1,4 @@
-// Typed API client. All calls go through Next rewrites (/api -> FastAPI :8000).
+// Typed API client. Calls use same-origin /api: routed by vercel.json on Vercel, by Next rewrites locally.
 import type {
   ActionType,
   ActiveModel,
@@ -132,6 +132,5 @@ export const api = {
   pincode: (pin: string) => req<Record<string, unknown>>(`/api/benchmarks/pincode/${pin}`),
 };
 
-/** SSE stream URL. EventSource goes directly to the backend to avoid proxy buffering. */
-export const streamUrl = () =>
-  `${process.env.NEXT_PUBLIC_STREAM_ORIGIN ?? "http://127.0.0.1:8000"}/api/stream/events`;
+/** SSE stream URL. Locally it bypasses the Next proxy to avoid buffering; see next.config.mjs. */
+export const streamUrl = () => `${process.env.NEXT_PUBLIC_STREAM_ORIGIN ?? ""}/api/stream/events`;

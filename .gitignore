@@ -22,6 +22,9 @@ frontend/.next/
 frontend/out/
 frontend/*.tsbuildinfo
 
+# Vercel CLI project link
+.vercel/
+
 # Downloaded research datasets and licensed paper copies
 research/**/raw/
 research/**/paper.pdf
