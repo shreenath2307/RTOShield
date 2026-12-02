@@ -297,6 +297,12 @@ cd ../frontend
 npm install && npm run dev               # http://localhost:3000
 ```
 
+### Deploy on Vercel
+
+[`vercel.json`](vercel.json) defines two services on one domain: `/api/*` goes to the FastAPI `backend`, everything else to the Next.js `frontend`. Run `vercel dev` from the repository root to start both locally.
+
+Set `RTO_DATABASE_URL` to a Postgres database. Without it the backend uses SQLite in the function's temp directory, so data is lost and reseeded whenever a new instance starts. Trained model files also live in the temp directory, and the live stream, simulator and retrain scheduler keep state in one process, so they are not reliable across instances. The API has no authentication.
+
 On first start with an empty database the backend seeds a demo in the background (about 10 s; `GET /api/health` reports progress in `seeding`): 8,000 synthetic historical orders covering about 13 months, a trained model, a 3-week pilot of 2,000 scored orders with simulated outcomes across treatment and control, and 150 recent live orders. Delete `backend/rto_shield.db` to reseed, or set `RTO_SEED_DEMO=false` to start empty.
 
 <details>

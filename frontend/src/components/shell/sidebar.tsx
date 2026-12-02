@@ -102,7 +102,7 @@ export function Sidebar() {
           <span className="font-medium text-ink">{health ? "API connected" : "Connecting…"}</span>
         </div>
         <div className="mt-1 truncate text-ink-3">
-          {health ? (health.cold_start ? "Cold-start mode (benchmarks)" : `Model ${health.model_version}`) : "localhost:8000"}
+          {health ? (health.cold_start ? "Cold-start mode (benchmarks)" : `Model ${health.model_version}`) : "Waiting for the API"}
         </div>
         {health?.seeding && health.seeding !== "done" && <div className="mt-1 text-amber-600">Seeding demo: {health.seeding}</div>}
       </div>
